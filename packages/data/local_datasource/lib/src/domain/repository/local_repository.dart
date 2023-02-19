@@ -1,29 +1,25 @@
+import 'package:flutter/foundation.dart';
+
 import '../../../local_datasource.dart';
 
 class LocalRepository {
-  static LocalRepository _instance({
-    required HiveRepository hiveRepository,
-  }) =>
+  static LocalRepository _instance({required HiveRepository hiveRepository}) =>
       LocalRepository._(hiveRepository: hiveRepository);
 
-  factory LocalRepository({
-    required HiveRepository package,
-    required List<HiveConfig> objects,
-  }) {
-    final instance = _instance(hiveRepository: package);
+  static Future<LocalRepository> createConstructor({
+    required List<HiveConfig> values,
+  }) async {
+    final hiveRepository =
+        await HiveRepository.createConstructor(values: values);
 
-    instance.initialization(objects);
+    final instance = _instance(hiveRepository: hiveRepository);
     return instance;
   }
 
   LocalRepository._({required HiveRepository hiveRepository})
       : _hiveRepository = hiveRepository;
-  late HiveRepository _hiveRepository;
 
-  Future initialization(
-    List<HiveConfig> values,
-  ) async =>
-      await _hiveRepository.initialization(values);
+  late HiveRepository _hiveRepository;
 
   Future get(
     String nameBox,
@@ -77,4 +73,7 @@ class LocalRepository {
     required Iterable<dynamic> keys,
   }) async =>
       await _hiveRepository.deleteAll(nameBox, keys: keys);
+
+  ValueListenable listenable(String nameBox) =>
+      _hiveRepository.listenable(nameBox);
 }

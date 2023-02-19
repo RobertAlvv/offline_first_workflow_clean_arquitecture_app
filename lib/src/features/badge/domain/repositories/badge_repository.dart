@@ -30,9 +30,9 @@ class BadgeRepositoryImpl implements IBadgeRepository {
     final to = badge.currencyTo.country.currencyAbbrevation;
 
     try {
-      final checkConnection = await _networkInfo.checkConnection();
+      final hasConnection = await _networkInfo.checkConnection();
 
-      if (checkConnection) {
+      if (hasConnection) {
         final resp = await _remoteSource.getDivisa(from: from, to: to);
 
         final badgeNew = badge.copyWith(

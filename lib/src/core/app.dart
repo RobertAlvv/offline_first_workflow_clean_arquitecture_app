@@ -1,7 +1,11 @@
-import 'package:utils_material/utils_material.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:offline_first_workflow/src/features/badge/presentation/screens/badge_screen.dart';
+import 'package:flex_color_scheme/flex_color_scheme.dart';
+
+import 'package:utils_material/utils_material.dart';
+
+import '../common/themes/theme/theme.dart';
+import '../features/dashboard/ui/screens/dashboard_screen.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -11,16 +15,11 @@ class App extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
+      navigatorKey: UtilsMaterialNav.navigatorKey,
       scaffoldMessengerKey: UtilsMaterialMessenger.messengerKey,
-      theme: ThemeData(
-        appBarTheme: const AppBarTheme(
-          elevation: 0,
-          color: Color.fromARGB(255, 37, 37, 37),
-        ),
-        fontFamily: GoogleFonts.robotoSlab().fontFamily,
-        scaffoldBackgroundColor: const Color.fromARGB(255, 37, 37, 37),
-      ),
-      home: const BadgeScreen(),
+      theme: CustomTheme.light,
+      darkTheme: CustomTheme.dark,
+      home: const DashboardScreen(),
     );
   }
 }

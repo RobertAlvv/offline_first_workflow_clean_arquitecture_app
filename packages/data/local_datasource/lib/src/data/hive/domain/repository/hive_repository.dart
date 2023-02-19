@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:local_datasource/src/data/hive/data/datasource/hive_datasource.dart';
 
@@ -16,43 +17,32 @@ class HiveConfig {
 }
 
 class HiveRepository {
-  final HiveDatasource _datasource;
+  static HiveRepository _instance({required HiveDatasource datasource}) =>
+      HiveRepository._(datasource: datasource);
 
-  HiveRepository({required HiveDatasource datasource})
-      : _datasource = datasource;
+  static Future<HiveRepository> createConstructor({
+    required List<HiveConfig> values,
+  }) async {
+    final HiveDatasource datasource = HiveDatasource();
+    await datasource.hive.initFlutter();
 
-  Future initialization<E>(List<HiveConfig> values) async {
-    await _datasource.hive.initFlutter();
+    final instance = _instance(datasource: datasource);
 
     for (var i = 0; i < values.length; i++) {
-      if (!Hive.isAdapterRegistered(i)) {
+      if (!Hive.isAdapterRegistered(i) && values[i].adaptar != null) {
         Hive.registerAdapter(values[i].adaptar);
       }
       if (values[i].box) {
-        await _openBox(values[i].nameOpenBox);
-        await clear(values[i].nameOpenBox);
+        await datasource.hive.openBox(values[i].nameOpenBox);
       }
     }
+    return instance;
   }
 
-  Future<Box<E>> _openBox<E>(
-    String name, {
-    HiveCipher? encryptionCipher,
-    bool crashRecovery = true,
-    String? path,
-    Uint8List? bytes,
-    String? collection,
-    List<int>? encryptionKey,
-  }) async {
-    return await _datasource.hive.openBox<E>(
-      name,
-      bytes: bytes,
-      crashRecovery: crashRecovery,
-      encryptionCipher: encryptionCipher,
-      path: path,
-      collection: collection,
-    );
-  }
+  HiveRepository._({required HiveDatasource datasource})
+      : _datasource = datasource;
+
+  late final HiveDatasource _datasource;
 
   Future<void> put(
     String nameBox, {
@@ -103,4 +93,9 @@ class HiveRepository {
   }) async {
     return await _datasource.hive.box(nameBox).addAll(values);
   }
+
+  ValueListenable<Box<dynamic>> listenable(
+    String nameBox,
+  ) =>
+      _datasource.hive.box(nameBox).listenable();
 }

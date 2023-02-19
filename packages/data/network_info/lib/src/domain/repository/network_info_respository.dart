@@ -8,11 +8,11 @@ abstract class INetworkInfoRepository {
   Stream<bool> onConnectivityChanged();
 }
 
-class NetworkInfoRepositoryImpl implements INetworkInfoRepository {
+class NetworkInfo implements INetworkInfoRepository {
   final IConnectivityDatasource _connectivityDatasource;
   final IInternetConnectionCheckerDatasource _internetConnectionDatasource;
 
-  NetworkInfoRepositoryImpl()
+  NetworkInfo()
       : _connectivityDatasource = ConnectivityDatasourceImpl(),
         _internetConnectionDatasource =
             InternetConnectionCheckerDatasourceImpl();

@@ -1,3 +1,4 @@
+import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:lottie/lottie.dart';
@@ -22,12 +23,15 @@ class BadgeCard extends StatelessWidget {
         horizontal: 20,
       ),
       height: size.height * 0.6,
-      decoration: const BoxDecoration(
-        color: Color(0xFF363535),
-        borderRadius: BorderRadius.all(Radius.circular(16)),
-        boxShadow: <BoxShadow>[
+      decoration: BoxDecoration(
+        // color: Color(0xFF363535),
+        // color: FlexSubThemesData(appBarBackgroundSchemeColor: ),
+        color: Theme.of(context).primaryColor,
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
+        boxShadow: const <BoxShadow>[
           BoxShadow(
-            color: Color.fromARGB(255, 22, 22, 22),
+            // color: Color.fromARGB(255, 22, 22, 22),
+            color: Colors.black26,
             spreadRadius: 0.5,
             blurRadius: 6,
             offset: Offset(3, 3),
@@ -83,19 +87,15 @@ class ButtonConvert extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final badgeBloc = context.watch<BadgeBloc>();
-    return InkWell(
-      onTap: () {
-        UtilsMaterialMessenger.messengerKey.currentState
-            ?.hideCurrentMaterialBanner();
-        badgeBloc.add(OnGetConvertedCurrency());
-      },
-      child: Container(
-        height: 50,
-        width: 200,
-        decoration: BoxDecoration(
-          color: Colors.green.shade400,
-          borderRadius: BorderRadius.circular(4),
-        ),
+    return SizedBox(
+      height: 50,
+      width: 200,
+      child: ElevatedButton(
+        onPressed: () {
+          UtilsMaterialMessenger.messengerKey.currentState
+              ?.hideCurrentMaterialBanner();
+          badgeBloc.add(OnGetConvertedCurrency());
+        },
         child: Align(
           alignment: Alignment.center,
           child: BlocConsumer<BadgeBloc, BadgeState>(
@@ -145,7 +145,7 @@ class IconDivider extends StatelessWidget {
       children: [
         SizedBox(
           height: 20,
-          width: size.width * 0.30,
+          width: size.width * 0.28,
           child: Divider(
             color: Colors.grey.shade500,
             height: 2,
@@ -158,7 +158,7 @@ class IconDivider extends StatelessWidget {
         ),
         SizedBox(
           height: 20,
-          width: size.width * 0.30,
+          width: size.width * 0.28,
           child: Divider(
             color: Colors.grey.shade500,
             height: 2,

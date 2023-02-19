@@ -29,8 +29,8 @@ class DioRepository {
   static DioRepository _instance({required DioDatasource package}) =>
       DioRepository._(client: package);
 
-  factory DioRepository({required DioDatasource package}) =>
-      _instance(package: package);
+  factory DioRepository({required String baseUrl}) =>
+      _instance(package: DioDatasource(baseUrl: baseUrl));
 
   DioRepository._({required DioDatasource client}) : _client = client;
 

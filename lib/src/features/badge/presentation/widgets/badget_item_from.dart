@@ -5,6 +5,7 @@ import 'package:flutter_masked_text2/flutter_masked_text2.dart';
 import 'package:intl/intl.dart';
 import 'package:offline_first_workflow/src/features/badge/presentation/bloc/badge_bloc/badge_bloc.dart';
 
+import '../../../../common/data/countries.dart';
 import '../../domain/entities/country_entity.dart';
 import '../../domain/entities/currency_entity.dart';
 
@@ -54,7 +55,7 @@ class _BadgeItemFromState extends State<BadgeItemFrom> {
             Text(
               widget.titulo,
               style: TextStyle(
-                color: Colors.grey.shade500,
+                color: Colors.grey.shade600,
                 fontWeight: FontWeight.w500,
                 fontSize: 16,
               ),
@@ -72,7 +73,7 @@ class _BadgeItemFromState extends State<BadgeItemFrom> {
                   ),
                 ),
                 SizedBox(
-                  width: 140,
+                  width: 100,
                   height: 41,
                   child: TextField(
                     controller: textEdtController,
@@ -140,7 +141,7 @@ class _BadgeItemFromState extends State<BadgeItemFrom> {
               itemBuilder: (context) {
                 List<PopupMenuItem<CountryEntity>> newCountries = [];
 
-                for (var country in badgeBloc.countries) {
+                for (var country in countries) {
                   if (country.nameCountryAbbrevation != toNameCountryAbbr) {
                     newCountries.add(PopupMenuItem<CountryEntity>(
                       value: country,

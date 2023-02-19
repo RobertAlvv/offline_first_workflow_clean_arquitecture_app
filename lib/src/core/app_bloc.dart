@@ -6,7 +6,7 @@ import 'app.dart';
 
 import '../features/checking_internet/domain/usecases/on_connectivity_change.dart';
 import '../features/checking_internet/presentation/bloc/check_internet/check_internet_bloc.dart';
-import 'injection_dependency/injection_container.dart';
+import 'di/injection_container.dart';
 
 class AppBloc extends StatelessWidget {
   const AppBloc({super.key});
@@ -19,7 +19,7 @@ class AppBloc extends StatelessWidget {
           create: (_) => CheckInternetBloc(
             serviceLocator<CheckInternet>(),
             serviceLocator<OnConnectivityChanged>(),
-          ),
+          )..add(OnCheckInternet()),
         )
       ],
       child: const App(),

@@ -14,29 +14,6 @@ part 'badge_state.dart';
 class BadgeBloc extends Bloc<BadgeEvent, BadgeState> {
   final GetDivisa getDivisa;
 
-  final List<CountryEntity> countries = [
-    CountryEntity(
-      flagCountry: "DO",
-      currencyAbbrevation: "DOP",
-      nameCountryAbbrevation: "RD",
-    ),
-    CountryEntity(
-      flagCountry: "US",
-      currencyAbbrevation: "USD",
-      nameCountryAbbrevation: "USA",
-    ),
-    CountryEntity(
-      flagCountry: "CA",
-      currencyAbbrevation: "CAD",
-      nameCountryAbbrevation: "CAD",
-    ),
-    CountryEntity(
-      flagCountry: "EU",
-      currencyAbbrevation: "EUR",
-      nameCountryAbbrevation: "EUR",
-    ),
-  ];
-
   BadgeBloc(this.getDivisa)
       : super(
           BadgeState(

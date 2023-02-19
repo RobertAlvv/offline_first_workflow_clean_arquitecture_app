@@ -8,8 +8,8 @@ class RemoteRepository {
   }) =>
       RemoteRepository._(client: dioRepository);
 
-  factory RemoteRepository({required DioRepository package}) =>
-      _instance(dioRepository: package);
+  factory RemoteRepository({required String baseUrl}) =>
+      _instance(dioRepository: DioRepository(baseUrl: baseUrl));
 
   RemoteRepository._({required DioRepository client}) : _client = client;
 
