@@ -1,5 +1,10 @@
-pre-commit:
+# pre-commit:
+#   commands:
+#     pretty:
+#       glob: "*.dart"
+#       run: flutter format {staged_files} && git add {staged_files}
+
+commit-msg:
   commands:
-    pretty:
-      glob: "*.dart"
-      run: flutter format {staged_files} && git add {staged_files}
+    validate:
+      run: flutter pub run ./git_hooks/commit_message.dart
