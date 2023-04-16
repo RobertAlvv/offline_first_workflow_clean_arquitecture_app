@@ -12,7 +12,7 @@ dynamic main() {
   final valid = regExp.hasMatch(commitMessage);
   if (!valid) {
     print('''👎 Bad commit message! A correct one would be: 
-        docs: correct spelling of CHANGELOG''');
+        docs: correct spelling of CHANGELOGG''');
 
     exitCode = 1;
   } else {
